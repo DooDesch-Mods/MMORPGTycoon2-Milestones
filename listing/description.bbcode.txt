@@ -37,7 +37,6 @@ To see your trophies, open [b]Mods...[/b], select [b]MT2 Milestones[/b] and open
 [list]
 [*]Works with worlds you already play. The trophies you deserve are there from the start.
 [*]The mod only reads your world and changes nothing in it.
-[*]The new message of version 0.3.0 is not checked in the game yet.
 [*]Not tested in co-op yet.
 [/list]
 
