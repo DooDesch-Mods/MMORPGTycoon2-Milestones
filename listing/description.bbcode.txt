@@ -1,0 +1,49 @@
+[size=6][b]MT2 Milestones[/b][/size]
+Your first 100 players online deserve some confetti.
+
+🛟 [b]Need help or found a bug?[/b] Get support at [url=https://support.doodesch.de/milestones]support.doodesch.de/milestones[/url].
+
+[url=https://mods.doodesch.de][img]https://mods.doodesch.de/img/badge.png[/img][/url]
+
+[img]https://raw.githubusercontent.com/DooDesch-Mods/MMORPGTycoon2-Milestones/main/docs/milestones.png[/img]
+
+[size=5][b]What it does[/b][/size]
+When your MMO passes a goal, a small window opens for a few seconds and celebrates it. It also shows how far away the next goal is.
+[list]
+[*][b]Players online:[/b] 10, 25, 50, 100, 250 and so on
+[*][b]Cash:[/b] 10,000, 25,000, 50,000, 100,000 and so on
+[*][b]Best income in one day:[/b] 1,000, 2,500, 5,000, 10,000 and so on
+[/list]
+The goals never run out. Each one is celebrated once per world.
+
+[size=5][b]Requirements[/b][/size]
+[list]
+[*]MMORPG Tycoon 2 game build 26719430 on Steam (Windows x64)
+[*][url=https://www.nexusmods.com/mmorpgtycoon2/mods/25]MT2 Mod Framework[/url] 0.6.6 or newer
+[/list]
+
+[size=5][b]Installation[/b][/size]
+[list=1]
+[*]Close the game. Install the [url=https://www.nexusmods.com/site/mods/2465]MMORPG Tycoon 2 Vortex Extension[/url] and the Framework Runtime.
+[*]Install Milestones through Vortex, enable it and deploy.
+[*]Start the game through Steam and load a world.
+[/list]
+By hand: extract the folder [font=Courier New]doodesch.milestones[/font] into [font=Courier New]mods[/font] in your Framework profile.
+
+[size=5][b]Usage[/b][/size]
+To see your progress at any time, open [b]Mods...[/b], select [b]MT2 Milestones[/b] and open its window there. In its settings you can switch off the popup and the animations.
+
+[size=5][b]Compatibility[/b][/size]
+[list]
+[*]Works with worlds you already play. Goals you passed before are counted without a popup.
+[*]The mod only reads your world and changes nothing in it.
+[*]Not tested in co-op yet.
+[/list]
+
+[size=5][b]Uninstall[/b][/size]
+Close the game, remove the mod in Vortex and deploy.
+
+[size=5][b]Credits[/b][/size]
+By DooDesch, MIT License. MMORPG Tycoon 2 is by VectorStorm. This is an independent community project. [url=https://github.com/DooDesch-Mods/MMORPGTycoon2-Milestones]Source and changelog[/url]
+
+[size=2][color=#888888]Thanks to everyone who endorses, reports bugs or shares ideas. Tips toward server costs: [url=https://ko-fi.com/doodesch]ko-fi.com/doodesch[/url][/color][/size]
