@@ -5,7 +5,7 @@ Your first 100 players online deserve a trophy. This mod has 18 of them.
 
 [url=https://mods.doodesch.de][img]https://mods.doodesch.de/img/badge.png[/img][/url]
 
-[img]https://raw.githubusercontent.com/DooDesch-Mods/MMORPGTycoon2-Milestones/main/docs/milestones.png[/img]
+[img]https://raw.githubusercontent.com/DooDesch-Mods/MMORPGTycoon2-Milestones/main/listing/banner.jpg[/img]
 
 [size=5][b]What it does[/b][/size]
 Milestones adds a trophy shelf to the game. When you reach a goal, a short message tells you. Your new trophy is celebrated when you open the shelf.
@@ -14,6 +14,8 @@ Milestones adds a trophy shelf to the game. When you reach a goal, a short messa
 [*][b]Cash:[/b] 250,000 up to 10 million
 [*][b]Best day:[/b] 1,000 up to 100,000 earned in one day
 [/list]
+[img]https://raw.githubusercontent.com/DooDesch-Mods/MMORPGTycoon2-Milestones/main/listing/shelf.jpg[/img]
+
 A ring around the next trophy shows how close you are. Every world has its own shelf, and a trophy stays when the number drops again. Trophies are only for show.
 
 [size=5][b]Requirements[/b][/size]
@@ -30,10 +32,10 @@ A ring around the next trophy shows how close you are. Every world has its own s
 [/list]
 By hand: extract the folder [font=Courier New]doodesch.milestones[/font] into [font=Courier New]mods[/font] in your Framework profile.
 
-[size=5][b]Usage[/b][/size]
+[size=5][b]How to use[/b][/size]
 To see your trophies, open [b]Mods...[/b], select [b]MT2 Milestones[/b] and open its window there. In its settings you can switch off the message and the animations.
 
-[size=5][b]Compatibility[/b][/size]
+[size=5][b]Good to know[/b][/size]
 [list]
 [*]Works with worlds you already play. The trophies you deserve are there from the start.
 [*]The mod only reads your world and changes nothing in it.
