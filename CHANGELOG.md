@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0
+
+- A new trophy shows a short message at the top of the screen. The window no longer opens by itself while you play.
+- New trophies wait for you and are celebrated one after the other when you open the shelf.
+- The setting for the popup is now a setting for the message.
+- Needs MT2 Mod Framework 0.7.0 or newer.
+
 ## 0.2.1
 
 - The download now includes the license of the Lucide icons. The game part is the same as in 0.2.0.

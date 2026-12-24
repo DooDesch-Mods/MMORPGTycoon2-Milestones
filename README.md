@@ -16,14 +16,14 @@ Trophies for MMORPG Tycoon 2. Earn 18 of them as your MMO grows.
 | Cash | 250,000, 500,000, 1 million, 2.5 million, 5 million, 10 million |
 | Best day | 1,000, 5,000, 10,000, 25,000, 50,000, 100,000 earned in one day |
 
-When you reach a goal, the shelf opens for a few seconds and shows your new trophy. The ring around the next trophy fills up as you get closer. Trophies belong to the world and stay when the number drops again. In a world you already played, the trophies you deserve are there from the start. A day counts when it ends, starting with the first full day after you add the mod.
+When you reach a goal, a short message tells you. Your new trophy is celebrated when you open the shelf. The ring around the next trophy fills up as you get closer. Trophies belong to the world and stay when the number drops again. In a world you already played, the trophies you deserve are there from the start. A day counts when it ends, starting with the first full day after you add the mod.
 
 Trophies are only for show. Milestones reads your world and does not change it.
 
 ## Requirements
 
 - Windows x64 and MMORPG Tycoon 2 game build 26719430 on Steam.
-- [MT2 Mod Framework 0.6.6 or newer](https://www.nexusmods.com/mmorpgtycoon2/mods/25).
+- [MT2 Mod Framework 0.7.0 or newer](https://www.nexusmods.com/mmorpgtycoon2/mods/25).
 
 ## Install
 
@@ -37,7 +37,7 @@ To see your trophies, open **Mods...**, select **MT2 Milestones** and open its w
 
 ## Settings
 
-Under **Mods...** > **MT2 Milestones** > **Settings** you can switch off the popup and the animations.
+Under **Mods...** > **MT2 Milestones** > **Settings** you can switch off the message and the animations.
 
 ## Remove
 
