@@ -6,6 +6,7 @@
 - New trophies wait for you and are celebrated one after the other when you open the shelf.
 - The setting for the popup is now a setting for the message.
 - Needs MT2 Mod Framework 0.7.0 or newer.
+- The message and the celebration in the shelf passed an automatic test. They are not checked in the game yet.
 
 ## 0.2.1
 
