@@ -1,33 +1,30 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
   <title>MT2 Milestones</title>
-  <desc>Three rising teal steps with an amber flag on top and confetti around it, on a dark blue background.</desc>
+  <desc>Nine round trophies in three rows, from bronze to purple, on a dark blue background.</desc>
+  <defs>
+    <radialGradient id="glow" cx="900" cy="338" r="430" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1d6a9c"/>
+      <stop offset="1" stop-color="#0b1c28" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
   <rect width="1200" height="675" fill="#0b1c28"/>
-  <path d="M770 0 660 675" stroke="#1a4b5b" stroke-width="2"/>
-  <g stroke="#61ddd2" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
-    <path d="M832 440h82v92h-82z" fill="#123c4a"/>
-    <path d="M914 370h82v162h-82z" fill="#174959"/>
-    <path d="M996 300h82v232h-82z" fill="#166078"/>
-    <path d="M1037 300V152" fill="none"/>
-  </g>
-  <path d="M1041 156h88l-22 32 22 32h-88z" fill="#ffcb70"/>
-  <g fill="#ffcb70">
-    <path d="m900 206 9 15-9 15-9-15z"/>
-    <path d="m966 142 7 12-7 12-7-12z"/>
-    <path d="m1146 292 8 13-8 13-8-13z"/>
-  </g>
-  <g fill="#61ddd2">
-    <path d="m846 300 8 13-8 13-8-13z"/>
-    <path d="m980 226 9 15-9 15-9-15z"/>
-    <path d="m1150 110 7 12-7 12-7-12z"/>
-  </g>
-  <g fill="#f0f7fb">
-    <path d="m920 300 7 12-7 12-7-12z"/>
-    <path d="m1010 96 7 12-7 12-7-12z"/>
+  <rect width="1200" height="675" fill="url(#glow)"/>
+  <g>
+    <image href="../assets/players_1.png" x="640" y="70" width="168" height="168"/>
+    <image href="../assets/players_2.png" x="816" y="70" width="168" height="168"/>
+    <image href="../assets/players_3.png" x="992" y="70" width="168" height="168"/>
+    <image href="../assets/cash_3.png" x="640" y="254" width="168" height="168"/>
+    <image href="../assets/cash_4.png" x="816" y="254" width="168" height="168"/>
+    <image href="../assets/cash_5.png" x="992" y="254" width="168" height="168"/>
+    <image href="../assets/income_5.png" x="640" y="438" width="168" height="168"/>
+    <image href="../assets/income_6.png" x="816" y="438" width="168" height="168"/>
+    <image href="../assets/income_next.png" x="992" y="438" width="168" height="168"/>
+    <image href="../assets/ring07.png" x="992" y="438" width="168" height="168"/>
   </g>
   <g fill="#f0f7fb" font-family="Segoe UI,Arial,sans-serif">
-    <text x="72" y="155" font-size="26" fill="#61ddd2">MMORPG TYCOON 2</text>
-    <text x="68" y="270" font-size="82" font-weight="700">MILESTONES</text>
-    <text x="72" y="343" font-size="32">Celebrate when your MMO grows.</text>
-    <text x="72" y="441" font-size="24" fill="#bdd0da">Players. Cash. Best day.</text>
+    <text x="72" y="215" font-size="26" fill="#ffcb70">MMORPG TYCOON 2</text>
+    <text x="68" y="322" font-size="82" font-weight="700">MILESTONES</text>
+    <text x="72" y="392" font-size="32">18 trophies for your MMO.</text>
+    <text x="72" y="452" font-size="24" fill="#bdd0da">Players online. Cash. Best day.</text>
   </g>
 </svg>

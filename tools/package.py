@@ -29,8 +29,8 @@ def main():
     out.mkdir(exist_ok=True)
     (out / 'notes.md').write_text(notes(version), encoding='utf-8')
     images = sorted((ROOT / 'assets').glob('*.png'))
-    if len(images) != 23:
-        raise SystemExit(f'Expected 23 images in assets, found {len(images)}')
+    if len(images) != 44:
+        raise SystemExit(f'Expected 44 images in assets, found {len(images)}')
     files = [ROOT / name for name in ('mod.json', 'main.lua', 'README.md', 'CHANGELOG.md', 'LICENSE')] + images
     archive = out / f'MT2Milestones-{version}.zip'
     with zipfile.ZipFile(archive, 'w') as stream:
