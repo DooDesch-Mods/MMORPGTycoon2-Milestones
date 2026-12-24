@@ -1,24 +1,25 @@
 -- SPDX-License-Identifier: MIT
--- Watches a few numbers of the loaded world and celebrates when one passes the next goal.
+-- A shelf of trophies for the loaded world. Each trophy stands for a goal, and earning one is celebrated.
 
-local POPUP_SECONDS = 7
-local BURST_FRAMES, BURST_FPS = 12, 20
-local BAR_STEPS = 10
+local POPUP_SECONDS = 8
+local BURST_FRAMES, BURST_FPS = 8, 14
+local RING_STEPS = 10
+local SHELF_X, SHELF_STEP, TROPHY = 208, 69, 60
 
-mt2.config.define("popup", {type="boolean", default=true, label="Open the window for a new milestone"})
+mt2.config.define("popup", {type="boolean", default=true, label="Open the window for a new trophy"})
 mt2.config.define("effects", {type="boolean", default=true, label="Animations"})
 
--- 10, 25, 50, 100, 250, 500, ... without an upper end.
-local function goal(index, base)
-    local step = {1, 2.5, 5}
-    return math.floor(base * step[(index - 1) % 3 + 1] * 10 ^ ((index - 1) // 3))
+local function full(value)
+    local sign = value < 0 and "-" or ""
+    local text = tostring(math.floor(math.abs(value)))
+    return sign .. text:reverse():gsub("(%d%d%d)", "%1,"):reverse():gsub("^,", "")
 end
 
 local function short(value)
-    local sign = value < 0 and "-" or ""
-    local text = tostring(math.floor(math.abs(value)))
-    local grouped = text:reverse():gsub("(%d%d%d)", "%1,"):reverse():gsub("^,", "")
-    return sign .. grouped
+    for _, unit in ipairs({{1e6, "M"}, {1e3, "K"}}) do
+        if value >= unit[1] then return (("%.1f"):format(value / unit[1]):gsub("%.0$", "")) .. unit[2] end
+    end
+    return tostring(value)
 end
 
 -- Returns the best finished day. The day of the first visit is left out, because a new world books its
@@ -32,46 +33,48 @@ local function best_day(simulation, track)
     return best
 end
 
--- `best` keeps the highest value seen in this world, so a dip never repeats a celebration.
+-- `best` keeps the highest value seen in this world, so a dip never takes a trophy away.
 local tracks = {
-    {id="players", name="Players online", base=10, headline="%s players online at once!",
-        read=function(simulation) return simulation.logged_in_subscribers end},
-    {id="cash", name="Cash", base=10000, headline="%s cash in the bank!",
-        read=function(simulation) return simulation.cash end},
-    {id="income", name="Best income in one day", base=1000, headline="%s earned in a single day!", read=best_day},
+    {id="players", name="Players online", detail="%s right now", goal="%s players online",
+        goals={10, 50, 100, 250, 500, 1000}, read=function(simulation) return simulation.logged_in_subscribers end},
+    {id="cash", name="Cash", detail="%s in the bank", goal="%s cash in the bank",
+        goals={250000, 500000, 1000000, 2500000, 5000000, 10000000}, read=function(simulation) return simulation.cash end},
+    {id="income", name="Best day", detail="%s earned", goal="%s earned in one day",
+        goals={1000, 5000, 10000, 25000, 50000, 100000}, read=best_day},
 }
+local total = 0
+for _, track in ipairs(tracks) do total = total + #track.goals end
 
 local loaded, open, popup_until = false, false, nil
-local now, elapsed, burst_at = 0, 0, nil
-local queue, headline = {}, "Your next milestone is waiting."
+local now, elapsed = 0, 0
+local queue, news = {}, nil
 
-local function save(track)
-    mt2.storage.set("track." .. track.id, {best=track.best, reached=track.reached, first_day=track.first_day}, "world")
+local function earned(track)
+    local count = 0
+    for _, goal in ipairs(track.goals) do if (track.best or 0) >= goal then count = count + 1 end end
+    return count
 end
 
 local function measure()
     local simulation = mt2.world.simulation()
     for _, track in ipairs(tracks) do
-        local value, first_visit = track.read(simulation, track), not track.best
+        local value, first_visit, before = track.read(simulation, track), not track.best, earned(track)
         track.value = value
         if first_visit or value > track.best then
-            local before = track.reached or 0
-            track.best, track.reached = value, before
-            while value >= goal(track.reached + 1, track.base) do track.reached = track.reached + 1 end
-            -- On the first visit the goals this world already passed count without a celebration.
-            if track.reached > before and not first_visit then
-                queue[#queue + 1] = track.headline:format(short(goal(track.reached, track.base)))
+            track.best = value
+            -- On the first visit the trophies this world already deserves appear without a celebration.
+            if not first_visit then
+                for index = before + 1, earned(track) do queue[#queue + 1] = {track=track, index=index} end
             end
-            save(track)
+            mt2.storage.set("track." .. track.id, {best=track.best, first_day=track.first_day}, "world")
         end
     end
 end
 
 local function forget()
-    loaded, queue, burst_at, popup_until = false, {}, nil, nil
-    headline = "Your next milestone is waiting."
+    loaded, queue, news, popup_until = false, {}, nil, nil
     for _, track in ipairs(tracks) do
-        track.value, track.best, track.reached, track.first_day, track.day, track.income = nil, nil, nil, nil, nil, nil
+        track.value, track.best, track.first_day, track.day, track.income = nil, nil, nil, nil, nil
     end
 end
 
@@ -79,7 +82,7 @@ mt2.events.on("world_ready", function()
     forget()
     for _, track in ipairs(tracks) do
         local stored = mt2.storage.get("track." .. track.id, nil, "world")
-        if type(stored) == "table" then track.best, track.reached, track.first_day = stored.best, stored.reached, stored.first_day end
+        if type(stored) == "table" then track.best, track.first_day = stored.best, stored.first_day end
     end
     loaded, elapsed = true, 0
 end)
@@ -90,43 +93,78 @@ mt2.events.on("update", function(event)
     if not loaded then return end
     elapsed = elapsed + event.dt
     if elapsed >= 1 then elapsed = 0; measure() end
-    if #queue > 0 and (not burst_at or now - burst_at > 2) then
-        headline = table.remove(queue, 1)
-        burst_at = now
-        mt2.log.info("Milestone: " .. headline)
+    if news and now - news.at > POPUP_SECONDS then news = nil end
+    if #queue > 0 and (not news or now - news.at > 3) then
+        news = table.remove(queue, 1)
+        news.at = now
+        mt2.log.info("Trophy earned: " .. news.track.goal:format(full(news.track.goals[news.index])))
         if mt2.config.get("popup") and (not open or popup_until) then open, popup_until = true, now + POPUP_SECONDS end
     end
     if popup_until and now >= popup_until then open, popup_until = false, nil end
 end)
 
-local function bar(track)
-    if not track.value then return 0 end
-    local from = track.reached > 0 and goal(track.reached, track.base) or 0
-    local part = (track.value - from) / (goal(track.reached + 1, track.base) - from)
-    return math.floor(math.max(0, math.min(1, part)) * BAR_STEPS)
+-- The next goal is the one with the most progress.
+local function next_goal()
+    local best, part
+    for _, track in ipairs(tracks) do
+        local goal = track.goals[earned(track) + 1]
+        local progress = goal and math.max(0, track.value or 0) / goal
+        if goal and (not part or progress > part) then best, part = track, progress end
+    end
+    return best
+end
+
+local function lines()
+    if not loaded then return "Trophies for your MMO", "Load a world to see its trophies." end
+    local count = 0
+    for _, track in ipairs(tracks) do count = count + earned(track) end
+    local shelf = ("%d of %d trophies earned."):format(count, total)
+    if news then return "New trophy: " .. news.track.goal:format(full(news.track.goals[news.index])) .. "!", shelf end
+    local track = next_goal()
+    if not track then return "Every trophy is yours!", shelf end
+    return "Next: " .. track.goal:format(full(track.goals[earned(track) + 1])), shelf .. " Grow your MMO to earn the next one."
 end
 
 mt2.events.on("render", function()
     local app = mt2.ui.app({id="main", title="Milestones"})
     if app.open_requested then open, popup_until = true, nil end
+    local effects = mt2.config.get("effects")
+    local headline, subline = lines()
     local widgets = {
-        {id="banner", type="panel", x=16, y=16, width=568, height=84, tone="preview"},
-        {id="headline", type="text", x=32, y=40, width=536, height=44, size=24, text=headline},
+        {id="header", type="image", x=16, y=16, width=608, height=104, path="assets/header.png"},
+        {id="headline", type="text", x=132, y=36, width=484, height=32, size=24, text=headline},
+        {id="subline", type="text", x=132, y=74, width=484, height=24, size=16, text=subline, tone="muted"},
     }
-    for index, track in ipairs(tracks) do
-        local y = 116 + (index - 1) * 82
-        local known = track.value ~= nil
-        widgets[#widgets + 1] = {id=track.id .. "_box", type="panel", x=16, y=y, width=568, height=74, tone="subtle"}
-        widgets[#widgets + 1] = {id=track.id .. "_name", type="text", x=32, y=y + 10, width=250, height=24, size=16, text=track.name}
-        widgets[#widgets + 1] = {id=track.id .. "_value", type="text", x=290, y=y + 10, width=278, height=24, size=16,
-            text=known and (short(track.value) .. " of " .. short(goal(track.reached + 1, track.base))) or "Load a world", tone="muted"}
-        widgets[#widgets + 1] = {id=track.id .. "_bar", type="image", x=32, y=y + 42, width=536, height=18,
-            path=("assets/bar%02d.png"):format(bar(track))}
+    local function add(widget) widgets[#widgets + 1] = widget end
+    for row, track in ipairs(tracks) do
+        local y, count = 130 + (row - 1) * 102, earned(track)
+        add({id=track.id .. "_box", type="panel", x=16, y=y, width=608, height=94, tone="subtle"})
+        add({id=track.id .. "_name", type="text", x=32, y=y + 22, width=172, height=24, size=18, text=track.name})
+        add({id=track.id .. "_value", type="text", x=32, y=y + 48, width=172, height=24, size=14, tone="muted",
+            text=track.value and track.detail:format(full(track.value)) or ""})
+        for index, goal in ipairs(track.goals) do
+            local x, id = SHELF_X + (index - 1) * SHELF_STEP, track.id .. index
+            local state = index <= count and tostring(index) or index == count + 1 and loaded and "next" or "later"
+            local overlay
+            if news and news.track == track and news.index == index then
+                local flash = math.floor((now - news.at) * 5)
+                if effects and flash < 8 and flash % 2 == 0 then overlay = "shine" end
+            elseif state == "next" then
+                local step = math.floor(math.max(0, math.min(1, (track.value or 0) / goal)) * RING_STEPS)
+                if step > 0 then overlay = ("ring%02d"):format(step) end
+            end
+            add({id=id, type="image", x=x, y=y + 5, width=TROPHY, height=TROPHY, path=("assets/%s_%s.png"):format(track.id, state)})
+            add({id=id .. "_over", type="image", x=x, y=y + 5, width=TROPHY, height=TROPHY, visible=overlay ~= nil,
+                path=overlay and "assets/" .. overlay .. ".png" or ""})
+            local label = short(goal)
+            add({id=id .. "_goal", type="text", x=math.floor(x + TROPHY / 2 - #label * 4), y=y + 68, width=60, height=20, size=14,
+                text=label})
+        end
     end
-    local frame = burst_at and math.floor((now - burst_at) * BURST_FPS) or BURST_FRAMES
-    local bursting = frame < BURST_FRAMES and mt2.config.get("effects")
-    widgets[#widgets + 1] = {id="burst", type="image", x=100, y=0, width=400, height=338, visible=bursting,
-        path=bursting and ("assets/burst%02d.png"):format(frame) or ""}
-    local result = mt2.ui.native({id="main", open=open, width=600, height=376, widgets=widgets})
+    local frame = news and math.floor((now - news.at) * BURST_FPS) or BURST_FRAMES
+    local bursting = frame < BURST_FRAMES and effects
+    add({id="burst", type="image", x=16, y=16, width=608, height=300, visible=bursting,
+        path=bursting and ("assets/burst%02d.png"):format(frame) or ""})
+    local result = mt2.ui.native({id="main", open=open, width=640, height=444, widgets=widgets})
     if result.ready and open and not result.open then open, popup_until = false, nil end
 end)

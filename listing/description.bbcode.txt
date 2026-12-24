@@ -1,5 +1,5 @@
 [size=6][b]MT2 Milestones[/b][/size]
-Your first 100 players online deserve some confetti.
+Your first 100 players online deserve a trophy. This mod has 18 of them.
 
 🛟 [b]Need help or found a bug?[/b] Get support at [url=https://support.doodesch.de/milestones]support.doodesch.de/milestones[/url].
 
@@ -8,13 +8,13 @@ Your first 100 players online deserve some confetti.
 [img]https://raw.githubusercontent.com/DooDesch-Mods/MMORPGTycoon2-Milestones/main/docs/milestones.png[/img]
 
 [size=5][b]What it does[/b][/size]
-When your MMO passes a goal, a small window opens for a few seconds and celebrates it. It also shows how far away the next goal is.
+Milestones adds a trophy shelf to the game. When you reach a goal, the shelf opens for a few seconds and shows your new trophy.
 [list]
-[*][b]Players online:[/b] 10, 25, 50, 100, 250 and so on
-[*][b]Cash:[/b] 10,000, 25,000, 50,000, 100,000 and so on
-[*][b]Best income in one day:[/b] 1,000, 2,500, 5,000, 10,000 and so on
+[*][b]Players online:[/b] 10, 50, 100, 250, 500 and 1,000
+[*][b]Cash:[/b] 250,000 up to 10 million
+[*][b]Best day:[/b] 1,000 up to 100,000 earned in one day
 [/list]
-The goals never run out. Each one is celebrated once per world.
+A ring around the next trophy shows how close you are. Every world has its own shelf, and a trophy stays when the number drops again. Trophies are only for show.
 
 [size=5][b]Requirements[/b][/size]
 [list]
@@ -31,11 +31,11 @@ The goals never run out. Each one is celebrated once per world.
 By hand: extract the folder [font=Courier New]doodesch.milestones[/font] into [font=Courier New]mods[/font] in your Framework profile.
 
 [size=5][b]Usage[/b][/size]
-To see your progress at any time, open [b]Mods...[/b], select [b]MT2 Milestones[/b] and open its window there. In its settings you can switch off the popup and the animations.
+To see your trophies, open [b]Mods...[/b], select [b]MT2 Milestones[/b] and open its window there. In its settings you can switch off the popup and the animations.
 
 [size=5][b]Compatibility[/b][/size]
 [list]
-[*]Works with worlds you already play. Goals you passed before are counted without a popup.
+[*]Works with worlds you already play. The trophies you deserve are there from the start.
 [*]The mod only reads your world and changes nothing in it.
 [*]Not tested in co-op yet.
 [/list]
@@ -44,6 +44,6 @@ To see your progress at any time, open [b]Mods...[/b], select [b]MT2 Milestones[
 Close the game, remove the mod in Vortex and deploy.
 
 [size=5][b]Credits[/b][/size]
-By DooDesch, MIT License. MMORPG Tycoon 2 is by VectorStorm. This is an independent community project. [url=https://github.com/DooDesch-Mods/MMORPGTycoon2-Milestones]Source and changelog[/url]
+By DooDesch, MIT License. Trophy icons based on Lucide (ISC License). MMORPG Tycoon 2 is by VectorStorm. This is an independent community project. [url=https://github.com/DooDesch-Mods/MMORPGTycoon2-Milestones]Source and changelog[/url]
 
 [size=2][color=#888888]Thanks to everyone who endorses, reports bugs or shares ideas. Tips toward server costs: [url=https://ko-fi.com/doodesch]ko-fi.com/doodesch[/url][/color][/size]

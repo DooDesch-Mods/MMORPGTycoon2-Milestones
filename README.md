@@ -2,23 +2,23 @@
 
 > 🛟 **Need help or found a bug?** Get support at [support.doodesch.de/milestones](https://support.doodesch.de/milestones).
 
-A small mod for MMORPG Tycoon 2 that celebrates when your MMO grows.
+Trophies for MMORPG Tycoon 2. Earn 18 of them as your MMO grows.
 
-![The Milestones window](docs/milestones.png)
+![The trophy shelf](docs/milestones.png)
 
 **[Download on Nexus Mods](https://www.nexusmods.com/mmorpgtycoon2/mods/33)** | **[GitHub releases](https://github.com/DooDesch-Mods/MMORPGTycoon2-Milestones/releases)** | **[Changelog](CHANGELOG.md)**
 
-## What it tracks
+## The trophies
 
-| Milestone | Goals |
+| Trophy | Goals |
 |---|---|
-| Players online | 10, 25, 50, 100, 250, 500 and so on |
-| Cash | 10,000, 25,000, 50,000, 100,000 and so on |
-| Best income in one day | 1,000, 2,500, 5,000, 10,000 and so on |
+| Players online | 10, 50, 100, 250, 500, 1,000 |
+| Cash | 250,000, 500,000, 1 million, 2.5 million, 5 million, 10 million |
+| Best day | 1,000, 5,000, 10,000, 25,000, 50,000, 100,000 earned in one day |
 
-The goals have no upper end. When you pass one, a window opens for a few seconds with a burst of confetti. Each goal is celebrated once per world, also when the number drops and climbs back. In a world you already played, the goals behind you are counted without a popup. Income counts when a day ends, starting with the first full day after you add the mod.
+When you reach a goal, the shelf opens for a few seconds and shows your new trophy. The ring around the next trophy fills up as you get closer. Trophies belong to the world and stay when the number drops again. In a world you already played, the trophies you deserve are there from the start. A day counts when it ends, starting with the first full day after you add the mod.
 
-Milestones only reads your world and does not change it.
+Trophies are only for show. Milestones reads your world and does not change it.
 
 ## Requirements
 
@@ -33,7 +33,7 @@ Milestones only reads your world and does not change it.
 
 For manual installation, extract the ZIP's `doodesch.milestones` folder into `<profile>/mods/`. The profile path is in `mt2fw.json` beside the game executable.
 
-To see your progress at any time, open **Mods...**, select **MT2 Milestones** and open its window there.
+To see your trophies, open **Mods...**, select **MT2 Milestones** and open its window there.
 
 ## Settings
 
@@ -49,4 +49,4 @@ The mod is a single Lua file. `python tools/package.py` writes the ZIP to `dist/
 
 ## License
 
-[MIT](LICENSE), copyright 2026 DooDesch. MMORPG Tycoon 2 is by VectorStorm. This is an independent community project.
+[MIT](LICENSE), copyright 2026 DooDesch. The trophy icons are based on [Lucide](https://lucide.dev), ISC License, copyright Lucide Contributors. MMORPG Tycoon 2 is by VectorStorm. This is an independent community project.

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0
+
+- Milestones is now a trophy shelf: 18 trophies for players online, cash and your best day.
+- The window shows every goal, the trophies you have and how close the next one is.
+- New artwork for the trophies, the header and the celebration.
+- The endless goals are gone. Trophies your world already deserves are there when you load it.
+
 ## 0.1.0
 
 - Celebrates milestones for players online, cash and the best income in one day.
