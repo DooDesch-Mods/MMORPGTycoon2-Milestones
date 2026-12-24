@@ -31,7 +31,7 @@ def main():
     images = sorted((ROOT / 'assets').glob('*.png'))
     if len(images) != 44:
         raise SystemExit(f'Expected 44 images in assets, found {len(images)}')
-    files = [ROOT / name for name in ('mod.json', 'main.lua', 'README.md', 'CHANGELOG.md', 'LICENSE')] + images
+    files = [ROOT / name for name in ('mod.json', 'main.lua', 'README.md', 'CHANGELOG.md', 'LICENSE', 'LICENSE-Lucide.txt')] + images
     archive = out / f'MT2Milestones-{version}.zip'
     with zipfile.ZipFile(archive, 'w') as stream:
         for path in files:

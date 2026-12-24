@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1
+
+- The download now includes the license of the Lucide icons. The game part is the same as in 0.2.0.
+
 ## 0.2.0
 
 - Milestones is now a trophy shelf: 18 trophies for players online, cash and your best day.

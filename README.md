@@ -49,4 +49,4 @@ The mod is a single Lua file. `python tools/package.py` writes the ZIP to `dist/
 
 ## License
 
-[MIT](LICENSE), copyright 2026 DooDesch. The trophy icons are based on [Lucide](https://lucide.dev), ISC License, copyright Lucide Contributors. MMORPG Tycoon 2 is by VectorStorm. This is an independent community project.
+[MIT](LICENSE), copyright 2026 DooDesch. The trophy icons are based on [Lucide](https://lucide.dev), [ISC License](LICENSE-Lucide.txt). MMORPG Tycoon 2 is by VectorStorm. This is an independent community project.
