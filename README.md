@@ -23,7 +23,7 @@ Trophies are only for show. Milestones reads your world and does not change it.
 ## Requirements
 
 - Windows x64 and MMORPG Tycoon 2 game build 26719430 on Steam.
-- [MT2 Mod Framework 0.7.0 or newer](https://www.nexusmods.com/mmorpgtycoon2/mods/25).
+- [MT2 Mod Framework 0.7.0 or newer](https://www.nexusmods.com/mmorpgtycoon2/mods/25). 0.7.4 is recommended: it keeps your trophies in the save while the mod is off or removed.
 
 ## Install
 
