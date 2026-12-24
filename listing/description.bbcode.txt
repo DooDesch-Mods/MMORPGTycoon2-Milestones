@@ -19,7 +19,7 @@ A ring around the next trophy shows how close you are. Every world has its own s
 [size=5][b]Requirements[/b][/size]
 [list]
 [*]MMORPG Tycoon 2 game build 26719430 on Steam (Windows x64)
-[*][url=https://www.nexusmods.com/mmorpgtycoon2/mods/25]MT2 Mod Framework[/url] 0.7.0 or newer
+[*][url=https://www.nexusmods.com/mmorpgtycoon2/mods/25]MT2 Mod Framework[/url] 0.7.0 or newer, 0.7.4 recommended
 [/list]
 
 [size=5][b]Installation[/b][/size]
@@ -42,7 +42,7 @@ To see your trophies, open [b]Mods...[/b], select [b]MT2 Milestones[/b] and open
 [/list]
 
 [size=5][b]Uninstall[/b][/size]
-Close the game, remove the mod in Vortex and deploy.
+Close the game, remove the mod in Vortex and deploy. With Framework 0.7.4 or newer, your trophies stay in the save and are back when you install the mod again.
 
 [size=5][b]Credits[/b][/size]
 By DooDesch, MIT License. Trophy icons based on Lucide (ISC License). MMORPG Tycoon 2 is by VectorStorm. This is an independent community project. [url=https://github.com/DooDesch-Mods/MMORPGTycoon2-Milestones]Source and changelog[/url]
