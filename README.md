@@ -6,7 +6,7 @@ A small mod for MMORPG Tycoon 2 that celebrates when your MMO grows.
 
 ![The Milestones window](docs/milestones.png)
 
-**[Download](https://github.com/DooDesch-Mods/MMORPGTycoon2-Milestones/releases)** | **[Changelog](CHANGELOG.md)**
+**[Download on Nexus Mods](https://www.nexusmods.com/mmorpgtycoon2/mods/33)** | **[GitHub releases](https://github.com/DooDesch-Mods/MMORPGTycoon2-Milestones/releases)** | **[Changelog](CHANGELOG.md)**
 
 ## What it tracks
 
