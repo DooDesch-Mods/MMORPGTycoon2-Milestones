@@ -1,0 +1,24 @@
+name: Package and release Milestones
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+permissions:
+  contents: write
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the Lua syntax
+        run: |
+          sudo apt-get update && sudo apt-get install -y lua5.4
+          luac5.4 -p main.lua
+      - name: Package
+        run: python3 tools/package.py ${{ github.ref_type == 'tag' && format('--tag {0}', github.ref_name) || '' }}
+      - name: Publish the GitHub release
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "${{ github.ref_name }}" dist/*.zip dist/SHA256SUMS.txt --verify-tag --title "MT2 Milestones ${{ github.ref_name }}" --notes-file dist/notes.md

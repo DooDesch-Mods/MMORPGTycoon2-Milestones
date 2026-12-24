@@ -1,0 +1,11 @@
+{
+  "id": "doodesch.milestones",
+  "name": "MT2 Milestones",
+  "description": "Celebrates the big moments of your MMO: players online, cash and the best day so far.",
+  "version": "0.1.0",
+  "api_version": "1.1.0",
+  "type": "lua",
+  "entry": "main.lua",
+  "capabilities": ["ui", "world.read"],
+  "multiplayer": "local"
+}
