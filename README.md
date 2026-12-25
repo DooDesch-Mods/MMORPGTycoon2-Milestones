@@ -1,6 +1,6 @@
 # MT2 Milestones
 
-> 🛟 **Need help or found a bug?** Get support at [support.doodesch.de/milestones](https://support.doodesch.de/milestones).
+> 🛟 **Need help or found a bug?** Get support at [support.doodesch.de/mmorpgtycoon2-milestones](https://support.doodesch.de/mmorpgtycoon2-milestones).
 
 Trophies for MMORPG Tycoon 2. Earn 18 of them as your MMO grows.
 
