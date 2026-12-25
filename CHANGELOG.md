@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.1
+
+- Milestones no longer takes time in every frame while its window is closed.
+
 ## 0.3.0
 
 - A new trophy shows a short message at the top of the screen. The window no longer opens by itself while you play.

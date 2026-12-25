@@ -150,6 +150,8 @@ end
 mt2.events.on("render", function()
     local app = mt2.ui.app({id="main", title="Milestones"})
     if app.open_requested then open = true end
+    -- A closed window needs no widgets. Building them on every frame costs more than the rest of the mod.
+    if not open then return end
     local effects = mt2.config.get("effects")
     local headline, subline = lines()
     local widgets = {
@@ -187,6 +189,6 @@ mt2.events.on("render", function()
     local bursting = frame < BURST_FRAMES and effects
     add({id="burst", type="image", x=16, y=16, width=608, height=300, visible=bursting,
         path=bursting and ("assets/burst%02d.png"):format(frame) or ""})
-    local result = mt2.ui.native({id="main", open=open, width=640, height=444, widgets=widgets})
-    if result.ready and open and not result.open then open = false end
+    local result = mt2.ui.native({id="main", open=true, width=640, height=444, widgets=widgets})
+    if result.ready and not result.open then open = false end
 end)
