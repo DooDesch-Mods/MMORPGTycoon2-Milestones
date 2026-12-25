@@ -6,8 +6,8 @@ local BURST_FRAMES, BURST_FPS = 8, 14
 local RING_STEPS = 10
 local SHELF_X, SHELF_STEP, TROPHY = 208, 69, 60
 
-mt2.config.define("notice", {type="boolean", default=true, label="Show a message for a new trophy"})
-mt2.config.define("effects", {type="boolean", default=true, label="Animations"})
+mt2.config.define("notice", {type="boolean", default=true, label="Message for a new trophy", description="Appears at the top of the screen while you play."})
+mt2.config.define("effects", {type="boolean", default=true, label="Animations", description="Moving rings and sparks on the trophy shelf."})
 
 local function full(value)
     local sign = value < 0 and "-" or ""
