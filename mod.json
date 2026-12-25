@@ -2,7 +2,7 @@
   "id": "doodesch.milestones",
   "name": "MT2 Milestones",
   "description": "Earn 18 trophies as your MMO grows: for players online, cash and your best day.",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "api_version": "1.4.0",
   "type": "lua",
   "entry": "main.lua",
