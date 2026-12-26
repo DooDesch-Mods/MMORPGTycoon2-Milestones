@@ -3,7 +3,7 @@
   "name": "MT2 Milestones",
   "description": "Earn 18 trophies as your MMO grows: for players online, cash and your best day.",
   "icon": "icon-star",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "api_version": "1.4.0",
   "type": "lua",
   "entry": "main.lua",

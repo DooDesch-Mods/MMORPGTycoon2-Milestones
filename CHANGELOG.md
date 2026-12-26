@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.2
+
+- The Mods window of MT2 Mod Framework 0.10.0 and newer shows a game icon for Milestones.
+- Short explanations next to the settings in the Mods window.
+
 ## 0.3.1
 
 - Milestones no longer takes time in every frame while its window is closed.
